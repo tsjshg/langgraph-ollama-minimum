@@ -1,0 +1,50 @@
+[project]
+name = "langgraph-ollama-template"
+version = "0.1.0"
+description = "Minimal LangGraph + Ollama template with RAG and ReAct agent"
+requires-python = ">=3.11"
+
+dependencies = [
+    # ── LangChain / LangGraph ──────────────────────────────────────────
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",       # Ollama の OpenAI 互換 API 接続に使用
+    "langchain-community>=0.3.0",    # TextLoader / DirectoryLoader
+    "langchain-chroma>=0.1.0",       # ChromaDB ベクトルストア統合
+    "langchain-text-splitters>=0.3.0",
+
+    # ── ベクトルストア ────────────────────────────────────────────────
+    "chromadb>=0.5.0",
+
+    # ── 設定管理 ──────────────────────────────────────────────────────
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+
+    # ── ユーティリティ ────────────────────────────────────────────────
+    "python-dotenv>=1.0",
+
+    # ── PDF 処理 ──────────────────────────────────────────────────────
+    "pymupdf4llm>=0.0.17",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "ipykernel",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["S307"]   # eval の使用（calculator ツール）
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
