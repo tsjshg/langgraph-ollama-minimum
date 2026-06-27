@@ -23,7 +23,7 @@ langgraph_ollama/
 │   └── chroma_db/            # ChromaDB 永続化ディレクトリ（自動生成）
 ├── main.py                   # CLI エントリポイント
 ├── pyproject.toml
-└── .env.example
+└── .env
 ```
 
 ## セットアップ
@@ -35,7 +35,7 @@ langgraph_ollama/
 brew install ollama
 
 # モデルの取得
-ollama pull llama3.2:3b          # 推論用 LLM
+ollama pull gemma4:e4b          # 推論用 LLM
 ollama pull nomic-embed-text     # 埋め込みモデル
 
 # サーバー起動（別ターミナル）
